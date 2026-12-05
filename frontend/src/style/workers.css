@@ -1,0 +1,42 @@
+.live-label { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #dcece1; border-radius: 99px; background: #f7fcf8; color: #629174; font-family: var(--font-mono); font-size: 8px; letter-spacing: .4px; }
+.live-label i { width: 5px; height: 5px; }
+.live-label.offline { border-color: #f0dfdb; background: #fff8f6; color: #a8695c; }
+.live-label.offline i { background: #c97969; box-shadow: 0 0 0 3px #f8e7e2; }
+.worker-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 15px; }
+.worker-stat { min-height: 112px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 14px 15px; border: 1px solid #e8ede8; border-radius: 8px; background: white; }
+.worker-stat > span { color: #89948e; font-size: 9px; }
+.worker-stat > b { color: #293730; font-family: var(--font-display); font-size: 25px; letter-spacing: -.7px; line-height: 1; }
+.worker-stat > small { display: flex; align-items: center; gap: 7px; color: #91a097; font-size: 9px; }
+.worker-stat .online-dot { width: 5px; height: 5px; box-shadow: none; }
+.workers-panel, .redis-panel { padding: 17px 18px; margin-bottom: 15px; }
+.workers-panel .panel-heading, .redis-panel .panel-heading { margin-bottom: 16px; }
+.worker-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.worker-card { min-height: 156px; padding: 11px; border: 1px solid #e8ede9; border-radius: 7px; background: #fcfdfc; }
+.worker-card.busy { border-color: #dcebe0; background: #fbfefb; }
+.worker-card-top { display: flex; align-items: center; justify-content: space-between; }
+.worker-avatar { width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid #e2ebe4; border-radius: 7px; background: #f1f7f2; color: #679478; }
+.worker-state { display: inline-flex; align-items: center; gap: 5px; color: #95a099; font-size: 8px; }
+.worker-state i { width: 5px; height: 5px; display: inline-block; border-radius: 50%; background: #cbd4ce; }
+.worker-state.busy { color: #4d9a6a; }
+.worker-state.busy i { background: #53b679; box-shadow: 0 0 0 3px #e1f4e7; }
+.worker-card h3 { margin: 11px 0 3px; color: #3b4941; font-family: var(--font-mono); font-size: 10px; font-weight: 500; }
+.worker-card > p { margin: 0; color: #9aa49e; font-size: 8px; }
+.worker-card-meta { display: flex; justify-content: space-between; gap: 7px; margin-top: 12px; padding-top: 8px; border-top: 1px solid #eff2ef; }
+.worker-card-meta span { display: flex; flex-direction: column; gap: 4px; color: #9ba59f; font-size: 8px; }
+.worker-card-meta b { color: #69766e; font-family: var(--font-mono); font-size: 8px; font-weight: 500; }
+.worker-current { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding: 7px; border-radius: 5px; background: #eff8f1; }
+.worker-current span { color: #76a083; font-family: var(--font-mono); font-size: 7px; }
+.worker-current b { overflow: hidden; color: #496853; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.redis-grid { min-height: 58px; display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; gap: 13px; }
+.redis-grid > div { display: flex; align-items: center; gap: 11px; padding: 11px; border: 1px solid #edf1ed; border-radius: 7px; background: #fbfcfb; }
+.redis-key { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
+.redis-ledger { width: 27px; height: 27px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 6px; background: #fff3df; color: #bf964f; }
+.redis-ledger.processing { background: #edf1fc; color: #6d7fbe; }
+.redis-key > span:last-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.redis-key code { overflow: hidden; color: #46544c; font-family: var(--font-mono); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.redis-key small { color: #9ba59f; font-size: 8px; }
+.redis-grid > div > b { color: #39473f; font-family: var(--font-mono); font-size: 14px; }
+.redis-grid > div > span:last-child { color: #9ba59f; font-size: 8px; }
+.redis-flow-arrow { justify-self: center; color: #b6c2ba; }
+.connected-pill { color: #58906b; font-size: 8px; }
+

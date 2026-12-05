@@ -4,7 +4,7 @@ import {
   ArrowRight, ArrowUpRight, ArrowDownLeft
 } from 'lucide-react';
 
-import JobsTable from '../JobsTable';
+import JobsTable from '../components/JobsTable';
 
 function PageHeading({ title, subtitle, action }) {
   return (

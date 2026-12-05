@@ -1,11 +1,12 @@
+
 package com.queueforge.api.job;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -17,6 +18,7 @@ import com.queueforge.api.user.AppUser;
 import com.queueforge.api.user.AppUserRepository;
 import java.lang.reflect.Field;
 import java.time.Instant;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,14 +31,23 @@ import org.springframework.web.server.ResponseStatusException;
 
 @ExtendWith(MockitoExtension.class)
 class JobServiceStateTest {
-    @Mock private JobRepository jobs;
-    @Mock private AppUserRepository users;
-    @Mock private JobEventService events;
-    @Mock private StringRedisQueue queue;
+
+    @Mock
+    private JobRepository jobs;
+
+    @Mock
+    private AppUserRepository users;
+
+    @Mock
+    private JobEventService events;
+
+    @Mock
+    private StringRedisQueue queue;
 
     private final ObjectMapper mapper = new ObjectMapper();
     private final UUID ownerId = UUID.randomUUID();
     private final UUID jobId = UUID.randomUUID();
+
     private AppUser owner;
     private JobService service;
 
@@ -74,11 +85,12 @@ class JobServiceStateTest {
         assertEquals(JobStatus.RETRY_WAIT, job.getStatus());
         assertEquals("temporary failure", job.getErrorMessage());
         assertNotNull(nextAttemptAt);
-        org.junit.jupiter.api.Assertions.assertTrue(nextAttemptAt.isAfter(Instant.now().plusSeconds(2)));
+        assertTrue(nextAttemptAt.isAfter(Instant.now().plusSeconds(2)));
         assertEquals(1, job.getAttempts());
 
-        job.setStatus(JobStatus.QUEUED); // The dispatcher makes it ready after the delay.
+        job.setStatus(JobStatus.QUEUED);
         JobService.ExecutionData second = service.claim(jobId);
+
         var result = mapper.createObjectNode().put("ok", true);
         service.complete(jobId, second.attempt(), result);
 
@@ -94,6 +106,7 @@ class JobServiceStateTest {
         job.setStatus(JobStatus.RUNNING);
         job.incrementAttempts();
         job.incrementAttempts();
+
         when(jobs.lockById(jobId)).thenReturn(java.util.Optional.of(job));
 
         service.complete(jobId, 1, mapper.createObjectNode().put("stale", true));
@@ -108,6 +121,7 @@ class JobServiceStateTest {
         job.setStatus(JobStatus.RUNNING);
         job.incrementAttempts();
         job.incrementAttempts();
+
         when(jobs.lockById(jobId)).thenReturn(java.util.Optional.of(job));
 
         service.failAttempt(jobId, 2, "last attempt failed");
@@ -123,7 +137,9 @@ class JobServiceStateTest {
         stale.setStatus(JobStatus.RUNNING);
         stale.incrementAttempts();
         stale.setLockedAt(Instant.now().minusSeconds(180));
+
         when(jobs.lockById(jobId)).thenReturn(java.util.Optional.of(stale));
+
         Instant cutoff = Instant.now().minusSeconds(120);
 
         service.recoverStale(jobId, cutoff, queue);
@@ -135,10 +151,14 @@ class JobServiceStateTest {
         recent.setStatus(JobStatus.RUNNING);
         recent.incrementAttempts();
         recent.setLockedAt(Instant.now());
+
         UUID recentId = UUID.randomUUID();
         setId(recent, recentId);
+
         when(jobs.lockById(recentId)).thenReturn(java.util.Optional.of(recent));
+
         service.recoverStale(recentId, cutoff, queue);
+
         assertEquals(JobStatus.RUNNING, recent.getStatus());
         verify(queue, never()).ack(recentId.toString());
     }
@@ -146,19 +166,101 @@ class JobServiceStateTest {
     @Test
     void eventHistoryCannotBeReadByAnotherAccount() throws Exception {
         UUID otherOwner = UUID.randomUUID();
-        AppPrincipal principal = new AppPrincipal(otherOwner, "Other", "other@example.com", "hash");
-        when(jobs.findByIdAndOwner_Id(jobId, otherOwner)).thenReturn(java.util.Optional.empty());
 
-        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
-                () -> service.events(principal, jobId));
+        AppPrincipal principal = new AppPrincipal(
+                otherOwner, "Other", "other@example.com", "hash"
+        );
+
+        when(jobs.findByIdAndOwner_Id(jobId, otherOwner))
+                .thenReturn(java.util.Optional.empty());
+
+        ResponseStatusException exception = assertThrows(
+                ResponseStatusException.class,
+                () -> service.events(principal, jobId)
+        );
 
         assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
         verify(events, never()).list(any(), any());
     }
 
+    @Test
+    void cannotCreateJobWithDependencyOwnedByAnotherUser() throws Exception {
+        UUID otherOwnerId = UUID.randomUUID();
+
+        AppUser otherOwner = new AppUser(
+                "Other User", "other@example.com", "hash"
+        );
+        setId(otherOwner, otherOwnerId);
+
+        UUID dependencyId = UUID.randomUUID();
+
+        Job foreignJob = new Job(
+                otherOwner,
+                "Foreign job",
+                JobType.ECHO,
+                mapper.createObjectNode(),
+                5, 2, 3,
+                Instant.now(),
+                Set.of()
+        );
+
+        setId(foreignJob, dependencyId);
+
+        when(jobs.findAllById(Set.of(dependencyId)))
+                .thenReturn(List.of(foreignJob));
+
+        JobRequest request = new JobRequest(
+                "New job",
+                JobType.ECHO,
+                mapper.createObjectNode(),
+                null, null, null,
+                Instant.now(),
+                List.of(dependencyId)
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.createForUser(owner, request)
+        );
+
+        verify(jobs, never()).save(any(Job.class));
+    }
+
+    @Test
+    void cannotCreateJobWithNonExistentDependency() {
+        UUID missingId = UUID.randomUUID();
+
+        when(jobs.findAllById(Set.of(missingId)))
+                .thenReturn(List.of());
+
+        JobRequest request = new JobRequest(
+                "New job",
+                JobType.ECHO,
+                mapper.createObjectNode(),
+                null, null, null,
+                Instant.now(),
+                List.of(missingId)
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.createForUser(owner, request)
+        );
+
+        verify(jobs, never()).save(any(Job.class));
+    }
+
     private Job job(Set<Job> dependencies) throws Exception {
-        Job job = new Job(owner, "Test work", JobType.ECHO, mapper.createObjectNode().put("message", "hello"),
-                5, 2, 3, Instant.now(), dependencies);
+        Job job = new Job(
+                owner,
+                "Test work",
+                JobType.ECHO,
+                mapper.createObjectNode().put("message", "hello"),
+                5, 2, 3,
+                Instant.now(),
+                dependencies
+        );
+
         setId(job, jobId);
         return job;
     }

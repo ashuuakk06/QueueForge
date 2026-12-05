@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Plus, Search, Filter } from 'lucide-react';
-import JobsTable from '../JobsTable';
+import JobsTable from '../components/JobsTable';
 
 export default function JobsPage({
   jobs, onSelect, onRetry, onCancel, onNewJob

@@ -1,0 +1,172 @@
+@media (min-width: 1500px) {
+  .page-content { padding-top: 38px; }
+  .metric-card { min-height: 138px; padding: 18px 19px; }
+  .activity-panel, .worker-summary { min-height: 300px; }
+  .activity-chart { height: 199px; }
+}
+
+@media (max-width: 1120px) {
+  .sidebar { width: 218px; }
+  .main-shell { margin-left: 218px; }
+  .topbar { padding: 0 25px; }
+  .page-content { padding-right: 25px; padding-left: 25px; }
+  .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .metric-card { padding-right: 12px; padding-left: 12px; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1.4fr) minmax(250px, .9fr); }
+  .worker-cards { grid-template-columns: repeat(2, 1fr); }
+  .app-footer { padding-right: 25px; padding-left: 25px; }
+  .login-left { padding-right: 48px; padding-left: 48px; }
+}
+
+@media (max-width: 850px) {
+  .sidebar { width: 246px; transform: translateX(-101%); transition: transform .22s ease; box-shadow: none; }
+  .sidebar.open { transform: translateX(0); box-shadow: 10px 0 35px #0b201b45; }
+  .mobile-scrim { position: fixed; z-index: 19; inset: 0; display: block; border: 0; background: #0c1e16a6; }
+  .mobile-close { display: grid; place-items: center; margin-left: auto; border: 0; background: transparent; color: #a9bdb3; }
+  .main-shell { margin-left: 0; }
+  .mobile-menu { width: 30px; height: 30px; display: grid; place-items: center; margin-right: 9px; border: 1px solid #e5eae5; border-radius: 5px; background: #fff; color: #67756d; }
+  .topbar { padding: 0 20px; }
+  .page-content { padding: 27px 20px 35px; }
+  .today-date, .topbar-divider { display: none; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+  .worker-summary { min-height: auto; }
+  .pool-ring-wrap { min-height: 138px; }
+  .worker-stats { grid-template-columns: repeat(2, 1fr); }
+  .settings-layout, .api-layout { grid-template-columns: 1fr; }
+  .pipeline-hero { grid-template-columns: 1fr 1fr; }
+  .login-screen { grid-template-columns: .85fr 1.15fr; }
+  .login-left { padding-right: 30px; padding-left: 30px; }
+  .login-visual { right: 4%; width: 87%; }
+  .login-proof { gap: 9px; }
+}
+
+@media (max-width: 620px) {
+  .topbar { height: 57px; padding: 0 14px; }
+  .breadcrumbs { font-size: 10px; }
+  .topbar-right { gap: 8px; }
+  .connection-pill { padding: 5px 6px; font-size: 0; }
+  .connection-pill i { margin: 0 2px; }
+  .topbar-right > .icon-button { display: none; }
+  .top-create { min-height: 31px; padding: 0 9px; font-size: 9px; }
+  .top-create svg { width: 14px; }
+  .page-content { padding: 22px 13px 28px; }
+  .page-heading { align-items: flex-start; margin-bottom: 18px; }
+  .page-heading h1 { font-size: 24px; }
+  .page-heading p { max-width: 290px; font-size: 10px; line-height: 1.5; }
+  .page-heading > .button-primary { min-height: 31px; gap: 5px; padding: 0 8px; font-size: 9px; white-space: nowrap; }
+  .eyebrow { font-size: 8px; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 11px; }
+  .metric-card { min-height: 111px; padding: 11px; }
+  .metric-top { font-size: 9px; }
+  .metric-icon { width: 24px; height: 24px; }
+  .metric-icon svg { width: 14px; }
+  .metric-value { margin: 9px 0 5px; font-size: 24px; }
+  .metric-foot { gap: 4px; font-size: 8px; }
+  .metric-foot .trend { font-size: 8px; }
+  .dashboard-grid { gap: 10px; margin-bottom: 11px; }
+  .activity-panel, .worker-summary { padding: 13px 12px 11px; }
+  .panel-heading h2, .settings-section-head h2 { font-size: 12px; }
+  .panel-heading p, .settings-section-head p { font-size: 9px; }
+  .select-pill { height: 25px; padding: 0 6px; font-size: 8px; }
+  .activity-chart { height: 155px; }
+  .pool-ring-wrap { gap: 18px; padding: 8px 5px 10px; }
+  .pool-ring { width: 95px; height: 95px; }
+  .pool-ring::before { width: 74px; height: 74px; }
+  .pool-note { font-size: 9px; }
+  .pool-foot { justify-content: space-between; gap: 5px; font-size: 8px; }
+  .recent-panel { padding: 13px 10px 3px; }
+  .recent-panel .panel-heading { padding: 0 3px; }
+  .jobs-table thead th { padding: 0 7px; font-size: 7px; }
+  .jobs-table tbody td { height: 52px; padding: 5px 7px; }
+  .column-type, .column-priority, .column-created { display: none; }
+  .job-name-cell { gap: 6px; }
+  .job-name-cell b { max-width: 135px; font-size: 9px; }
+  .job-name-cell small { font-size: 7px; }
+  .type-glyph { width: 25px; height: 25px; }
+  .status-badge { min-height: 19px; gap: 4px; padding: 0 6px; font-size: 8px; }
+  .attempts { font-size: 8px; }
+  .row-actions .icon-button { width: 22px; }
+  .dashboard-footnote { margin: 9px 1px; font-size: 7px; }
+  .app-footer { min-height: 36px; padding: 0 12px; font-size: 6px; letter-spacing: .4px; }
+  .app-footer > span:last-child { display: none; }
+  .jobs-toolbar { align-items: stretch; flex-direction: column; padding: 9px 0; }
+  .filter-tabs { overflow-x: auto; }
+  .filter-tabs button { padding: 0 8px; font-size: 8px; }
+  .table-tools { justify-content: space-between; }
+  .search-field { flex: 1; }
+  .jobs-panel { padding: 0 10px 3px; }
+  .jobs-info-row { align-items: flex-start; gap: 7px; padding: 9px; }
+  .jobs-info-row p { font-size: 8px; }
+  .jobs-info-row button { gap: 2px; font-size: 0; }
+  .jobs-info-row button svg { width: 14px; }
+  .worker-stats { gap: 8px; }
+  .worker-stat { min-height: 98px; padding: 11px; }
+  .worker-stat > span { font-size: 8px; }
+  .worker-stat > b { font-size: 22px; }
+  .workers-panel, .redis-panel, .dependency-panel, .settings-card, .api-methods, .code-panel { padding: 13px 11px; }
+  .worker-cards { gap: 7px; }
+  .worker-card { min-height: 145px; padding: 8px; }
+  .worker-card h3 { font-size: 9px; }
+  .worker-card-meta { gap: 4px; }
+  .worker-card-meta span { font-size: 7px; }
+  .worker-card-meta b { font-size: 7px; }
+  .redis-grid { grid-template-columns: 1fr; gap: 7px; }
+  .redis-grid > div { padding: 8px; }
+  .redis-flow-arrow { transform: rotate(90deg); }
+  .pipeline-hero { grid-template-columns: 1fr; }
+  .pipeline-hero-copy { padding: 18px 16px; }
+  .pipeline-hero-copy h2 { font-size: 22px; }
+  .pipeline-visual { min-height: 225px; padding: 20px 12% 24px 13%; }
+  .pipeline-rail { left: calc(13% + 16px); }
+  .flow-caption { right: 10px; font-size: 6px; }
+  .dependency-job { gap: 6px; padding: 6px; }
+  .dependency-job b { max-width: 140px; }
+  .dependency-job .status-badge { font-size: 7px; }
+  .security-grid { grid-template-columns: 1fr; }
+  .security-grid > div { min-height: 66px; }
+  .api-endpoint { grid-template-columns: 33px 1fr; padding: 6px 0; }
+  .api-endpoint > span { grid-column: 2; }
+  .code-panel pre { min-height: 220px; padding: 10px; font-size: 7px; }
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal-card { max-height: 94vh; border-radius: 12px 12px 0 0; }
+  .modal-heading { padding: 16px 15px 12px; }
+  .job-modal form { gap: 11px; padding: 12px 15px 13px; }
+  .form-two-col { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .form-three-col { grid-template-columns: repeat(2, 1fr); }
+  .form-three-col > label:last-child { grid-column: 1 / -1; }
+  .modal-footer { align-items: flex-end; flex-direction: column; }
+  .modal-footer > span { width: 100%; }
+  .modal-footer > div { width: 100%; justify-content: flex-end; }
+  .details-drawer { width: 100%; padding: 15px; }
+  .drawer-footer { bottom: -15px; margin: auto -15px -15px; padding: 10px 15px; }
+  .login-screen { min-height: 100vh; display: block; background: #f8faf8; }
+  .login-left { min-height: 0; height: 218px; padding: 19px 20px; }
+  .login-brand { font-size: 16px; }
+  .login-brand .brand-mark { width: 20px; height: 20px; }
+  .login-story { margin-top: 24px; }
+  .login-overline { font-size: 7px; }
+  .login-story h1 { margin: 8px 0 5px; font-size: 29px; letter-spacing: -1.5px; }
+  .login-story > p { max-width: 255px; font-size: 9px; }
+  .login-proof { gap: 9px; margin-top: 10px; }
+  .login-proof span { font-size: 7px; }
+  .login-proof svg { width: 11px; }
+  .login-visual { right: 1%; bottom: -21px; width: 45%; height: 150px; opacity: .75; }
+  .login-flow { left: 9%; width: 90%; min-height: 38px; gap: 5px; padding: 5px; }
+  .login-flow.flow-a { top: 19px; }
+  .login-flow.flow-b { top: 76px; left: 17%; }
+  .flow-badge { width: 20px; height: 20px; }
+  .flow-badge svg { width: 12px; }
+  .login-flow b { font-size: 7px; }
+  .login-flow small { font-size: 5px; }
+  .login-flow > svg:last-child { width: 13px; }
+  .login-caption, .login-orbit, .login-left-footer { display: none; }
+  .login-right { min-height: calc(100vh - 218px); padding: 26px 20px 15px; }
+  .login-form h2 { font-size: 21px; }
+  .login-form > p { margin-bottom: 17px; }
+  .login-form > label { margin-bottom: 11px; }
+  .login-form > label input { height: 35px; }
+  .login-submit { height: 36px; }
+  .login-switch { margin: 13px 0; }
+  .login-right-foot { margin-top: auto; padding-top: 20px; font-size: 6px; }
+  .toast { right: 10px; bottom: 10px; left: 10px; justify-content: flex-start; font-size: 9px; }
+}

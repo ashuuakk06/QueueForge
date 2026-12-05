@@ -29,9 +29,12 @@ async function request(path, options = {}) {
   }
 
   if (!response.ok) {
-    throw new Error(
-      data?.message || data?.error || `Request failed: ${response.status}`
-    );
+    const error = new Error(
+  data?.message || data?.error || 'Something went wrong'
+);
+
+error.status = response.status;
+throw error;
   }
 
   return data;
